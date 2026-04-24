@@ -51,3 +51,18 @@ document.getElementById("output").innerHTML = `
 
 </body>
 </html>
+let file = document.getElementById("image").files[0];
+let reader = new FileReader();
+
+reader.onload = function() {
+document.getElementById("output").innerHTML += 
+`<img src="${reader.result}" width="300">`;
+};
+
+if(file) reader.readAsDataURL(file);
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+<button onclick="downloadPDF()">تحميل PDF</button>
+function downloadPDF() {
+let element = document.getElementById("output");
+html2pdf().from(element).save();
+}
